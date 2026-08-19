@@ -6,4 +6,5 @@ Things to keep in mind:
 - How does data storage and data model work
 - How to restore data from a JSON/CSV backup
 - When new salary is about to come, keep a separate space for existing balance to plan what to do with it (ex - a locker for visualization)
+- Create Regression Tests and Test Suites
 
