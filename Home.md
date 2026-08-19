@@ -1,5 +1,6 @@
 Welcome to the margin wiki!
 
 Things to keep in mind:
-Add Skills
+- Add Skills
+- Standard PR Template
 
