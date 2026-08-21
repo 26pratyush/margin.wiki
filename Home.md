@@ -1,11 +1,11 @@
 Welcome to the margin wiki!
 
-Things to keep in mind:
-- Add Skills
-- Standard PR Template
-- How does data storage and data model work
-- How to restore data from a JSON/CSV backup
-- When new salary is about to come, keep a separate space for existing balance to plan what to do with it (ex - a locker for visualization)
-- Create Regression Tests and Test Suites
-- Better Actions Workflows
-
+| Suggestion | Status | Recommendation |
+|---|---|---|
+| Add Skills | Partially started | `skills/` only contains placeholders. Make this a separate developer-workflow epic, not part of the product epic. |
+| Standard PR Template | Already added | `.github/PULL_REQUEST_TEMPLATE.md` exists and is being used. |
+| Data storage and data model | Already added | Covered by `docs/ARCHITECTURE.md`, `docs/LOCAL_DATA.md`, and ADR-002. |
+| Restore JSON/CSV backup | JSON already added | JSON restore is implemented. CSV should remain export/interoperability-only because it is not lossless. |
+| Salary balance “locker” | Not added | Strong candidate for the next product epic. |
+| Regression tests and suites | Foundation added | MARGIN-007 created the quality gate. New tests should accompany each new planning feature. |
+| Better Actions workflows | Partially added | `local-app-check.yml` and `site-pages.yml` exist. Broad workflow improvements should wait until there is a specific pain point. |
