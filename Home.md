@@ -10,4 +10,5 @@ Welcome to the margin wiki!
 | Regression tests and suites | Foundation added | MARGIN-007 created the quality gate. New tests should accompany each new planning feature. |
 | Better Actions workflows | Partially added | `local-app-check.yml` and `site-pages.yml` exist. Broad workflow improvements should wait until there is a specific pain point. |
 
-A space to see how much u invested, and its current value (profit or loss), which when liquidated, updates the total balance dashboard.
+- A space to see how much u invested, and its current value (profit or loss), which when liquidated, updates the total balance dashboard.
+- In Add an expense section, details like name and category should be optional, only amount mandatory
