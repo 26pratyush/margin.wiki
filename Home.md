@@ -12,3 +12,4 @@ Welcome to the margin wiki!
 
 - A space to see how much u invested, and its current value (profit or loss), which when liquidated, updates the total balance dashboard.
 - In Add an expense section, details like name and category should be optional, only amount mandatory
+- Plan the first release after Epic completion
