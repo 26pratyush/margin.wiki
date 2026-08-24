@@ -14,3 +14,4 @@ Welcome to the margin wiki!
 - In Add an expense section, details like name and category should be optional, only amount mandatory
 - Plan the first release after Epic completion
 - Tutorial showing how to use the app, along with starting synthetic values mode
+- Add a license
