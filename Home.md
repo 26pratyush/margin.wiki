@@ -1,32 +1,39 @@
 Welcome to the margin wiki!
+
 # Next Work and Idea Triage
 
-Reviewed 2026-08-27 after the v0.1.0 release. The next product epic is [EPIC-003 — Everyday tracking, safe ledger correction, and onboarding](https://github.com/26pratyush/margin/issues/38). The table below is formatted for direct pasting into the Margin Wiki.
+## Updated idea triage
 
-| Suggestion / item                                                 | Status                                 | Recommendation / linked work                                                                                                                                                                                                  |
-| ----------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add Skills                                                        | Deferred                               | `SKILLS/` contains placeholders. Keep this in a separate developer-workflow epic rather than mixing tooling with product behavior.                                                                                            |
-| Standard PR Template                                              | Already added                          | `.github/PULL_REQUEST_TEMPLATE.md` exists and was used for the v0.1.0 release work.                                                                                                                                           |
-| Data storage and data model                                       | Complete in v0.1.0                     | Covered by the local SQLite boundary, versioned JSON backup/restore, [architecture](../docs/ARCHITECTURE.md), [local-data guidance](../docs/LOCAL_DATA.md), and ADR-002. Future extensions must remain backward-compatible.   |
-| Restore JSON/CSV backup                                           | JSON complete; CSV remains export-only | JSON is the lossless restore format. CSV should remain interoperability/export-only until a separate lossless contract is designed.                                                                                           |
-| Salary balance “locker”                                           | Complete in v0.1.0                     | The monthly locker visualization and reserve-versus-actual semantics are shipped. Do not expand it into an investment vault in EPIC-003.                                                                                      |
-| Regression tests and suites                                       | Baseline complete; ongoing             | The v0.1.0 quality gate is established. Each EPIC-003 behavior adds focused tests; [#44 / MARGIN-021](https://github.com/26pratyush/margin/issues/44) owns the final review.                                                  |
-| Better Actions workflows                                          | Partially added; deferred              | `local-app-check.yml` and `site-pages.yml` exist. Broad workflow changes should wait for a concrete pain point or a separate developer-workflow epic.                                                                         |
-| Safe ledger correction (edit / void)                              | Next priority; included                | [#39 / MARGIN-016](https://github.com/26pratyush/margin/issues/39) defines lifecycle semantics, followed by [#40 / MARGIN-017](https://github.com/26pratyush/margin/issues/40) for service, persistence, and backup behavior. |
-| Transaction history filters and period summaries                  | Included in EPIC-003                   | [#41 / MARGIN-018](https://github.com/26pratyush/margin/issues/41) adds read-only weekly/monthly review without changing global balances.                                                                                     |
-| Investment space with current value, profit/loss, and liquidation | Deferred — too early for this epic     | Requires a separate design for cost basis, manual or external valuation sources, realized versus unrealized performance, contributions, withdrawals, and liquidation. Track as a later investment epic.                       |
-| Optional expense name and category                                | Included in EPIC-003                   | [#42 / MARGIN-019](https://github.com/26pratyush/margin/issues/42) makes amount the only required field and defines an explicit uncategorized state without blank categories.                                                 |
-| Plan the first release after Epic completion                      | Complete                               | `v0.1.0` was published on 2026-08-26 from the validated local-first planning loop.                                                                                                                                            |
-| Tutorial with starting synthetic values                           | Included narrowly in EPIC-003          | [#43 / MARGIN-020](https://github.com/26pratyush/margin/issues/43) adds a small local guide and isolated synthetic mode; it must never overwrite or upload real local records.                                                |
-| Add a license                                                     | Complete                               | PolyForm Noncommercial License 1.0.0 is selected and present. Margin remains source-available with commercial use reserved.                                                                                                   |
+| Suggestion / item | Status after v0.2.0 | Recommendation / linked work |
+| --- | --- | --- |
+| Add Skills | Ready to implement | Promote from placeholder status into EPIC-004: preflight, PR, issue-management, and release skills. |
+| Standard PR Template | Complete and operational | Keep `.github/PULL_REQUEST_TEMPLATE.md` as the contract; integrate it with the PR skill. |
+| Data storage and data model | Complete in v0.1.0 and extended compatibly in v0.2.0 | Maintenance only. Future changes require a separate issue and backward-compatibility review. |
+| Restore JSON/CSV backup | JSON complete; CSV restore deferred | Keep JSON as the lossless restore format. Design CSV restore only in a future interoperability epic. |
+| Salary balance locker | Complete in v0.1.0 and verified in v0.2.0 | Preserve current reserve and month-end semantics. Recurring commitment expansion remains future work. |
+| Regression tests and suites | v0.2 suite complete; CI enforcement gap ready | Add the missing UI test gate and workflow regression coverage in EPIC-004. |
+| Better Actions workflows | Ready now, P0 | Harden `local-app-check.yml` and `site-pages.yml`; add workflow validation and release verification. |
+| Safe ledger correction | Complete in v0.2.0 | Delivered through #39, #40, and #44. Maintain through regression tests only. |
+| Transaction history filters and period summaries | Complete in v0.2.0 | Delivered through #41; no further work in EPIC-004. |
+| Investment space, value, profit/loss, liquidation | Deferred | Create a later investment epic after defining cost basis, valuation sources, realized/unrealized performance, and liquidation rules. |
+| Optional expense name and category | Complete in v0.2.0 | Delivered through #42, including debit/credit direction and uncategorized behavior. |
+| Plan the first release | Complete | v0.1.0 was released on 2026-08-26. v0.2.0 was released on 2026-09-02 from merged PR #51. |
+| Tutorial with synthetic values | Complete in v0.2.0 | Delivered through #43 with persistent guide state and isolated read-only demo mode. |
+| Add a license | Complete | PolyForm Noncommercial License 1.0.0 remains the active license. |
+| PR preflight and failure-correction guidance | Ready to implement | Add to `SKILLS/preflight/SKILL.md` and document standard recovery steps. |
+| Headless browser smoke tests | Ready as P1 | Add a small stable smoke suite in EPIC-004; retain deterministic unit and service tests as the core gate. |
+| Dependency and security automation | Ready as P2 | Add workflow/dependency checks after the main CI contract is stable. |
 
-## EPIC-003 sequence
+## Explicitly deferred
 
-1. Accept correction and metadata semantics in `MARGIN-016`.
-2. Implement safe correction and backup-compatible persistence in `MARGIN-017`.
-3. Add read-only transaction filters in `MARGIN-018`.
-4. Make expense metadata progressive in `MARGIN-019`.
-5. Add isolated first-use guidance and synthetic mode in `MARGIN-020`.
-6. Run the full regression and manual acceptance review in `MARGIN-021`.
+EPIC-004 should not include:
 
-The epic deliberately excludes hosted finance data, bank integrations, recurring automation, investment advice, portfolio valuation, broad analytics, gamification, and developer-workflow improvements.
+- New finance features.
+- Investment valuation.
+- Bank integrations or hosted data.
+- Recurring transaction automation.
+- Broad analytics or charts.
+- CSV lossless restore.
+- Automatic release publication.
+- Automatic merging or workflow-driven data mutation.
+- Desktop packaging or a new deployment boundary.
