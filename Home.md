@@ -37,3 +37,5 @@ EPIC-004 should not include:
 - Automatic release publication.
 - Automatic merging or workflow-driven data mutation.
 - Desktop packaging or a new deployment boundary.
+
+- Transactions at the bottom of the overview page are not updating. Still stuck on the goddamn atomic wrap and caramel iced latte.
